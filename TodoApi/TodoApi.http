@@ -1,0 +1,117 @@
+@TodoApi_HostAddress = https://localhost:7059
+
+###
+# Cria um novo item no BD.
+# Método HTTP: POST
+# Endpoint: /todoitems
+# O corpo da requisição é enviado em JSON.
+POST {{TodoApi_HostAddress}}/todoitems
+Content-Type: application/json
+
+{
+  "name": "Estudar ASP.NET Core",
+  "isComplete": false,
+  "deadline": "2026-12-31T23:59:59",
+  "studentId": 1
+}
+
+###
+# Lista todos os itens cadastrados.
+# Método HTTP: GET
+# Endpoint: /todoitems
+GET {{TodoApi_HostAddress}}/todoitems
+
+###
+# Lista apenas os itens concluídos.
+# Método HTTP: GET
+# Endpoint: /todoitems?isComplete=true
+# Aqui é usado um parâmetro de query string para filtrar o resultado.
+GET {{TodoApi_HostAddress}}/todoitems?isComplete=false
+
+###
+# Busca um item específico pelo Id {id}.
+# Método HTTP: GET
+# Endpoint: /todoitems/{id}
+GET {{TodoApi_HostAddress}}/todoitems/2
+
+
+###
+# Atualiza completamente o item de Id {id}.
+# Método HTTP: PUT
+# Endpoint: /todoitems/{id}
+# Em PUT, normalmente enviamos o recurso inteiro com o novo estado.
+PUT {{TodoApi_HostAddress}}/todoitems/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Estudar ASP.NET Core 10",
+  "isComplete": true,
+  "deadline": "2026-12-31T23:59:59",
+  "studentId": 1
+}
+
+###
+# Atualiza parcialmente o item de Id {id}.
+# Método HTTP: PATCH
+# Endpoint: /todoitems/{id}
+# Aqui enviamos apenas o campo que queremos alterar.
+PATCH {{TodoApi_HostAddress}}/todoitems/2
+Content-Type: application/json
+
+{
+  "isComplete": true
+}
+
+###
+# Remove o item de Id {id}.
+# Método HTTP: DELETE
+# Endpoint: /todoitems/{id}
+DELETE {{TodoApi_HostAddress}}/todoitems/2
+
+### ------------------------
+### Ações da tabela Students
+### ------------------------
+
+###
+# Cria um novo aluno.
+POST {{TodoApi_HostAddress}}/students
+Content-Type: application/json
+
+{
+  "name": "Nicolas",
+  "age": 20,
+  "email": "nicolas@email.com"
+}
+
+###
+# Lista todos os alunos.
+GET {{TodoApi_HostAddress}}/students
+
+###
+# Busca um aluno específico.
+GET {{TodoApi_HostAddress}}/students/1
+
+###
+# Atualiza um aluno.
+PUT {{TodoApi_HostAddress}}/students/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Nicolas Mendes",
+  "age": 21,
+  "email": "nicolas@email.com"
+}
+
+###
+# Atualiza apenas a idade.
+PATCH {{TodoApi_HostAddress}}/students/1
+Content-Type: application/json
+
+{
+  "age": 22
+}
+
+###
+DELETE {{TodoApi_HostAddress}}/students/1
